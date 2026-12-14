@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EEAT mockup, Cambridge Travel Clinic page (v1.13)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #e9eef4;
+    --panel: #ffffff;
+    --soft: #f1f5f9;
+    --ink: #1d2733;
+    --muted: #556577;
+    --line: #d2dbe5;
+    --bar: #dde4ec;
+    --img: #c5d2e0;
+    --brand: #1f56a3;
+    --hero: #1c4f9a;
+    --sky: #2b8fd8;
+    --cta: #e8741a;
+    --cta-ink: #1a1208;
+    --ok: #17804f;
+    --accbg: #2f8fd6;
+    --frame: #1b2430;
+    --slotsel: #a9d9f6;
+    --slotsel-ink: #0f3f7a;
+    --ann: #b3247e;
+    --ann-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e141b;
+      --panel: #17202a;
+      --soft: #1e2935;
+      --ink: #e8eef5;
+      --muted: #a2b2c3;
+      --line: #304050;
+      --bar: #2a3644;
+      --img: #31465e;
+      --brand: #7db0f2;
+      --hero: #1a4180;
+      --sky: #5cb4ee;
+      --cta: #f0903f;
+      --ok: #5fd49c;
+      --accbg: #2a6fa8;
+      --frame: #0a0f15;
+      --slotsel: #2e5f92;
+      --slotsel-ink: #ffffff;
+      --ann: #f28ac9;
+      --ann-ink: #2b0b1f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 18px 48px; }
+  h1.title { font-size: 25px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 14px; max-width: 72ch; }
+  .toggle { display: inline-flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--muted); margin: 0 0 16px; cursor: pointer; }
+  .layout { display: grid; grid-template-columns: 420px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 880px) { .layout { grid-template-columns: 1fr; } .phonecol { justify-self: center; } }
+
+  /* phone */
+  .phone { width: 410px; max-width: 100%; background: var(--frame); border-radius: 36px; padding: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  .screen { background: var(--panel); border-radius: 26px; max-height: 780px; overflow: auto; position: relative; overscroll-behavior: contain; scrollbar-width: thin; }
+  .content { position: relative; font-size: 16px; line-height: 1.45; }
+  .fold { position: absolute; left: 0; right: 0; top: 700px; border-top: 2px dashed var(--cta); z-index: 3; pointer-events: none; }
+  .fold span { position: absolute; right: 8px; top: 3px; background: var(--panel); color: var(--cta); font-size: 11.5px; padding: 0 6px; border-radius: 4px; }
+
+  svg.ic { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; font: inherit; font-size: 16px; font-weight: 600; border-radius: 8px; background: var(--cta); color: var(--cta-ink); border: 0; }
+  .btn.out { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.8); }
+  .btn.line { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+  .btn.sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .lnk { color: var(--brand); text-decoration: underline; font-size: 15px; display: inline-flex; align-items: center; min-height: 44px; }
+  .ph { font-style: italic; color: var(--muted); }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 12px; font-weight: 700; margin-right: 8px; vertical-align: 2px; }
+  .sec { padding: 20px 16px; border-bottom: 1px solid var(--line); }
+  .sec h2 { font-size: 19px; margin: 0 0 12px; line-height: 1.25; }
+  .small { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+  /* header */
+  .mh { display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--line); }
+  .mh .logo { font-weight: 700; font-size: 18px; color: var(--brand); margin-right: auto; }
+  .mh .ico { width: 48px; height: 48px; display: grid; place-items: center; color: var(--brand); }
+
+  /* hero */
+  .hero { background: var(--hero); color: #fff; padding: 14px 16px 18px; }
+  .hero .back { font-size: 14px; opacity: .9; display: inline-flex; align-items: center; min-height: 44px; }
+  .crumbnav { margin-bottom: 2px; }
+  details.crumb summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; cursor: pointer; color: #fff; }
+  details.crumb summary::-webkit-details-marker { display: none; }
+  details.crumb summary .chev { width: 16px; height: 16px; transition: transform .15s; }
+  details.crumb[open] summary .chev { transform: rotate(180deg); }
+  details.crumb ol { list-style: none; margin: 2px 0 8px; padding: 6px 12px; background: rgba(255,255,255,.14); border-radius: 8px; }
+  details.crumb li { display: flex; align-items: center; min-height: 44px; padding-left: calc(var(--lvl, 0) * 14px); font-size: 15px; }
+  details.crumb li:not(:first-child)::before { content: "\203A"; margin-right: 8px; opacity: .8; }
+  details.crumb li a { color: #fff; text-decoration: underline; }
+  details.crumb li [aria-current] { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { details.crumb summary .chev { transition: none; } }
+  .hero h1 { font-size: 25px; line-height: 1.18; margin: 0 0 10px; }
+  .fact { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; margin: 7px 0; }
+  .fact .ic { margin-top: 2px; width: 19px; height: 19px; opacity: .95; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #5fe3a1; margin: 7px 2px 0 4px; flex: none; }
+  .stars { color: #ffb066; letter-spacing: 1px; }
+  .rs { position: relative; display: inline-block; white-space: nowrap; letter-spacing: 1px; color: var(--empty, rgba(255,255,255,.35)); line-height: 1.2; }
+  .rs i { position: absolute; left: 0; top: 0; width: 92%; overflow: hidden; font-style: normal; color: var(--fill, #ffb066); }
+  .rate .rs { --fill: var(--cta); --empty: var(--line); font-size: 18px; }
+  .hero .acts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin: 14px 0 6px; }
+  .hero .fact.tel { align-items: center; margin: 0; }
+  .hero .fact.rl { margin: 0; }
+  .hero .ratelink { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; text-decoration: none; }
+  .hero .ratelink .rc { text-decoration: underline; }
+  .hero .ratelink:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; border-radius: 4px; }
+  .sec h2:focus { outline: none; }
+  .hero .fact.tel a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; }
+  .hero .lnk { color: #fff; }
+
+  /* services */
+  .srow { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .srow:last-of-type { border-bottom: 0; }
+  .circ { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--sky); color: var(--sky); display: grid; place-items: center; }
+  .st b { display: block; font-size: 16px; line-height: 1.25; }
+  .st span { font-size: 14px; color: var(--muted); display: block; line-height: 1.35; margin-top: 2px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: thin; }
+  .chip { flex: none; min-height: 44px; display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 0 14px; font-size: 15px; color: var(--brand); }
+
+  /* location */
+  .photo, .mapc { border-radius: 10px; display: grid; place-items: center; font-size: 14px; color: var(--ink); }
+  .photo { height: 180px; background: var(--img); margin-bottom: 10px; }
+  .mapc { height: 150px; position: relative; background: repeating-linear-gradient(45deg, var(--bar) 0 10px, var(--img) 10px 20px); margin-bottom: 12px; }
+  .mapc .tap { position: absolute; left: 10px; bottom: 10px; background: var(--panel); color: var(--brand); font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 14px; border-radius: 8px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  details.drop { border: 1.5px solid var(--line); border-radius: 10px; background: var(--soft); }
+  details.drop summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; font-weight: 600; cursor: pointer; }
+  details.drop summary::-webkit-details-marker { display: none; }
+  details.drop summary .ic:first-child { color: var(--sky); }
+  details.drop summary .chev { margin-left: auto; transition: transform .15s; }
+  details.drop[open] summary .chev { transform: rotate(180deg); }
+  .hrs { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; padding: 0 14px 14px; font-size: 15px; }
+  .hrs span:nth-child(odd) { color: var(--muted); }
+
+  /* getting here */
+  .irow { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .irow:last-child { border-bottom: 0; }
+  .badge { width: 44px; height: 44px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); color: var(--sky); display: grid; place-items: center; }
+  .irow b { display: block; font-size: 16px; }
+  .irow span { font-size: 14.5px; color: var(--muted); }
+
+  /* scheduler */
+  .sched { background: var(--soft); }
+  .fld { margin-bottom: 12px; }
+  .fld label { display: block; font-size: 14px; color: var(--brand); margin-bottom: 4px; }
+  .sel { min-height: 48px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--panel); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 16px; }
+  .sched .btn { width: 100%; }
+  .next { margin: 6px 0 16px; text-align: center; }
+  .nhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+  .next .lbl { font-size: 21px; font-weight: 700; color: var(--ink); text-align: left; line-height: 1.2; }
+  .pickd { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1.5px solid var(--brand); border-radius: 8px; background: var(--panel); color: var(--brand); font-weight: 600; font-size: 14px; flex: none; }
+  [hidden] { display: none !important; }
+  .pickd { font-family: inherit; cursor: pointer; }
+  .pickd[aria-expanded="true"] { background: var(--slotsel); color: var(--slotsel-ink); }
+  .pickd:focus-visible, .cal button:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+  .cal { text-align: center; }
+  .cmh { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .cmh .mt { font-size: 17px; font-weight: 700; }
+  .cal .nv { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--brand); cursor: pointer; }
+  .cal .nv.prev svg { transform: rotate(90deg); }
+  .cal .nv.next2 svg { transform: rotate(-90deg); }
+  .cal .nv[disabled] { opacity: .35; cursor: default; }
+  .cgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cgrid .wd { font-size: 13px; color: var(--muted); padding: 4px 0; }
+  .cal .day { min-height: 44px; border: 1.5px solid var(--brand); border-radius: 4px; background: var(--panel); color: var(--brand); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .cal .day[disabled] { border-color: var(--line); background: transparent; color: var(--muted); opacity: .6; cursor: default; }
+  .cal .day.sel { background: var(--slotsel); color: var(--slotsel-ink); }
+  .ccancel { margin-top: 10px; min-height: 44px; border: 0; background: transparent; color: var(--brand); text-decoration: underline; font: inherit; font-size: 15px; cursor: pointer; }
+  .selw { position: relative; padding: 0; }
+  .selw select { appearance: none; -webkit-appearance: none; width: 100%; min-height: 48px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; padding: 0 44px 0 14px; border-radius: 8px; cursor: pointer; }
+  .selw select:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+  .selw .ic { position: absolute; right: 14px; top: 14px; pointer-events: none; }
+  .next .dt { font-size: 17px; font-weight: 700; margin: 4px 0 2px; }
+  .next .per { font-size: 16px; color: var(--muted); margin: 0 0 12px; }
+  .slots { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .slots input { position: absolute; opacity: 0; pointer-events: none; }
+  .slots label { flex: 0 0 calc(33.333% - 6px); min-height: 48px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--brand); border-radius: 4px; background: var(--panel); color: var(--brand); font-weight: 600; font-size: 14px; cursor: pointer; }
+  .slots input:checked + label { background: var(--slotsel); color: var(--slotsel-ink); }
+  .slots input:focus-visible + label { outline: 3px solid var(--cta); outline-offset: 2px; }
+
+  /* accordion */
+  details.ad { border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+  details.ad summary { list-style: none; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; font-weight: 600; font-size: 16px; line-height: 1.3; cursor: pointer; background: var(--accbg); color: #fff; }
+  details.ad summary::-webkit-details-marker { display: none; }
+  details.ad summary::after { content: "+"; margin-left: auto; font-size: 24px; line-height: 1; }
+  details.ad[open] summary::after { content: "\2212"; }
+  details.ad .ab { padding: 12px 14px 14px; font-size: 15px; color: var(--muted); }
+  details summary:focus-visible { outline: 3px solid var(--cta); outline-offset: -3px; }
+
+  /* reviews */
+  .rate { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .rate .stars { color: var(--cta); font-size: 18px; }
+  .swipe { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: thin; }
+  .rev { flex: 0 0 82%; scroll-snap-align: start; border: 1.5px solid var(--line); border-radius: 10px; padding: 14px; font-size: 15px; }
+  .rev .stars { color: var(--cta); }
+  .rev .meta { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+
+  /* nearby */
+  .near { background: var(--hero); color: #fff; }
+  .near h2 { color: #fff; }
+  .nc { border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+  .nc b { font-size: 16px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .nc .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .nc .btn.out { color: #fff; }
+
+  .foot { padding: 20px 16px 26px; background: var(--hero); color: #fff; font-size: 15px; }
+  .foot a { color: #fff; text-decoration: underline; display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; }
+  .foot a:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; border-radius: 4px; }
+  .foot .fcol + .fcol { margin-top: 18px; }
+  .foot .flinks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .foot .flinks .ee { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; column-gap: 12px; row-gap: 6px; margin-top: 6px; padding: 4px 0; }
+  .foot .flinks a { line-height: 1.3; }
+  .foot .fsched { text-align: center; }
+  .foot .fsched b { display: block; font-size: 16px; font-weight: 600; }
+  .foot .fsched p { margin: 0; }
+  .foot .tagline { margin: 12px 0 0; font-style: italic; font-size: 13.5px; letter-spacing: .02em; line-height: 1.6; }
+  .foot .social { text-align: center; }
+  .foot .social b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 2px; }
+  .foot .social div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; }
+
+  /* sticky bar */
+  .sticky { display: none; position: sticky; bottom: 0; z-index: 5; grid-template-columns: 1fr 1.4fr; gap: 8px; padding: 8px 10px; background: var(--panel); border-top: 1px solid var(--line); box-shadow: 0 -2px 8px rgba(0,0,0,.15); }
+  .sticky.on { display: grid; }
+  .sticky .btn { min-height: 48px; padding: 0 8px; font-size: 15px; }
+
+  /* notes */
+  .notes h2 { font-size: 17px; margin: 0 0 10px; }
+  .notes ol { margin: 0; padding: 0; list-style: none; counter-reset: x; display: grid; gap: 10px; }
+  .notes li { counter-increment: x; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px 10px 44px; position: relative; font-size: 14px; }
+  .notes li::before { content: counter(x); position: absolute; left: 12px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .notes li.s::before { content: "S"; background: var(--cta); color: #1a1208; }
+  .notes b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  .basis { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+  .box { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .box h2 { font-size: 17px; margin: 0 0 8px; }
+  .box ul { margin: 0 0 8px; padding-left: 18px; }
+  .box li { margin: 5px 0; font-size: 14.5px; }
+  .fine { color: var(--muted); font-size: 13px; }
+  .bp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+  @media (max-width: 700px) { .bp { grid-template-columns: 1fr; } }
+  .bpc { border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 13px; }
+  .bpc b { display: block; margin-bottom: 6px; font-size: 13.5px; }
+  .mini { display: grid; gap: 4px; }
+  .mini div { background: var(--bar); border-radius: 4px; padding: 3px 6px; font-size: 11.5px; color: var(--ink); }
+  .mini.g2 { grid-template-columns: 1fr 1fr; }
+  .mini .wide { grid-column: 1 / -1; }
+  .mini .hl { background: var(--hero); color: #fff; }
+  .mini.g3 { grid-template-columns: 2fr 1fr; }
+  .go { width: 44px; height: 44px; display: grid; place-items: center; color: var(--brand); }
+  .go svg { transition: transform .15s; }
+  details.sv[open] .go svg { transform: rotate(180deg); }
+  details.sv { border-bottom: 1px solid var(--line); }
+  details.sv summary { list-style: none; display: grid; grid-template-columns: 44px 1fr 44px; gap: 12px; align-items: center; min-height: 72px; padding: 10px 0; cursor: pointer; }
+  details.sv summary::-webkit-details-marker { display: none; }
+  details.sv .sb { padding: 0 0 14px 56px; display: grid; gap: 4px; font-size: 15px; justify-items: start; }
+  details.sv.x { display: none; }
+  #s6:checked ~ .layout details.sv.x1, #s6:checked ~ .layout details.sv.x2,
+  #s8:checked ~ .layout details.sv.x1, #s8:checked ~ .layout details.sv.x2,
+  #s8:checked ~ .layout details.sv.x3, #s8:checked ~ .layout details.sv.x4 { display: block; }
+  #s6:checked ~ .layout .chip.p1, #s6:checked ~ .layout .chip.p2,
+  #s8:checked ~ .layout .chip.p1, #s8:checked ~ .layout .chip.p2,
+  #s8:checked ~ .layout .chip.p3, #s8:checked ~ .layout .chip.p4 { display: none; }
+  .vh { font-size: 15px; margin: 16px 0 4px; }
+  .chip { text-decoration: none; }
+  .segwrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  .segwrap input { position: absolute; opacity: 0; pointer-events: none; }
+  input[type="radio"][name="n"], input[type="radio"][name="ph"], input[type="radio"][name="view"], input[type="radio"][name="mk"] { position: absolute; opacity: 0; pointer-events: none; }
+  #ph1:checked ~ .segwrap label[for="ph1"], #ph3:checked ~ .segwrap label[for="ph3"], #ph5:checked ~ .segwrap label[for="ph5"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #ph1:focus-visible ~ .segwrap label[for="ph1"], #ph3:focus-visible ~ .segwrap label[for="ph3"], #ph5:focus-visible ~ .segwrap label[for="ph5"] { outline: 3px solid var(--cta); outline-offset: 2px; }
+  .slider { position: relative; margin-bottom: 10px; }
+  .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 10px; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; height: 190px; background: var(--img); display: grid; place-content: center; text-align: center; font-size: 15px; font-weight: 600; color: var(--ink); gap: 4px; }
+  .slide:nth-child(even) { filter: brightness(.94); }
+  .slide .alt { font-size: 12px; font-weight: 400; color: var(--muted); font-style: italic; }
+  .slider .arr { position: absolute; top: 72px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--panel); color: var(--brand); box-shadow: 0 1px 4px rgba(0,0,0,.3); display: grid; place-items: center; cursor: pointer; }
+  .slider .arr.l { left: 8px; } .slider .arr.l svg { transform: rotate(90deg); }
+  .slider .arr.r { right: 8px; } .slider .arr.r svg { transform: rotate(-90deg); }
+  .slider .cnt { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; padding: 2px 10px; border-radius: 999px; }
+  .dots { display: flex; justify-content: center; }
+  .dotb { width: 28px; height: 44px; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .dotb::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .dotb.on::before { background: var(--brand); }
+  .slider.single .arr, .slider.single .cnt, .slider.single .dots { display: none; }
+  .slider button:focus-visible, .track:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; }
+  .segwrap label.sg { border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 14px; cursor: pointer; background: var(--panel); color: var(--ink); }
+  #s4:checked ~ .segwrap label[for="s4"], #s6:checked ~ .segwrap label[for="s6"], #s8:checked ~ .segwrap label[for="s8"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #s4:focus-visible ~ .segwrap label[for="s4"], #s6:focus-visible ~ .segwrap label[for="s6"], #s8:focus-visible ~ .segwrap label[for="s8"] { outline: 3px solid var(--cta); outline-offset: 2px; }
+  details.hhrs { margin: 7px 0; }
+  details.hhrs summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 16px; }
+  details.hhrs summary::-webkit-details-marker { display: none; }
+  details.hhrs summary .dot { margin: 0 2px 0 4px; }
+  details.hhrs summary .chev { margin-left: auto; transition: transform .15s; }
+  details.hhrs[open] summary .chev { transform: rotate(180deg); }
+  .hero .hrs { margin-top: 4px; padding: 12px 14px; background: rgba(255,255,255,.14); border-radius: 8px; color: #fff; }
+  .hero .hrs span { color: #fff; }
+  .hero .hrs span:nth-child(odd) { color: rgba(255,255,255,.82); }
+  .hero .hrs .wide { grid-column: 1 / -1; }
+  .hero .hrs span.hh { font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { details.drop summary .chev, details.hhrs summary .chev, .go svg { transition: none; } }
+
+
+  /* E-E-A-T additions */
+  .hero .fact.tl { margin: 0; align-items: center; }
+  .hero .fact.tl a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: underline; }
+  .hero .fact.tl a:focus-visible, [data-jump]:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; border-radius: 4px; }
+  .hero .hrs .chk { font-size: 13.5px; margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.25); }
+  .slider .cap { margin: 0; text-align: center; font-size: 13px; color: var(--muted); }
+  .revline { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+  .revline .ic { color: var(--sky); margin-top: 1px; }
+  .revline a, .src a, .rnote a.in { color: var(--brand); text-decoration: underline; }
+  .src { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); font-style: normal; }
+  .src b { color: var(--ink); font-weight: 600; }
+  .rnote { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+  .rnote .lnk { font-size: 14.5px; }
+  .rev .stars .off { color: var(--line); }
+  .rev .reply { margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--sky); background: var(--soft); border-radius: 0 6px 6px 0; font-size: 14px; color: var(--ink); }
+  .rev .reply b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  #care .irow .lnk { font-size: 14.5px; min-height: 40px; }
+  .notes .lead { font-size: 13.5px; color: var(--muted); margin: -4px 0 12px; }
+  .notes li.l::before { content: attr(data-l); background: var(--ann); color: var(--ann-ink); }
+  .notes .left { margin-top: 12px; background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .notes .left b { display: inline; }
+  pre.code { margin: 10px 0; padding: 10px 12px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+
+  /* markers (mockup annotation only, not page design) */
+  .ee { position: relative; }
+  .tag { display: none; }
+  #mk1:checked ~ .layout .ee { outline: 2px dashed var(--ann); outline-offset: 2px; border-radius: 6px; }
+  #mk1:checked ~ .layout .sec.ee, #mk1:checked ~ .layout .foot.ee, #mk1:checked ~ .layout .rev.ee { outline-offset: -4px; }
+  #mk1:checked ~ .layout .hero .ee, #mk1:checked ~ .layout .foot .ee { outline-color: rgba(255,255,255,.92); }
+  #mk1:checked ~ .layout .tag { display: grid; place-items: center; position: absolute; top: -9px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--ann); color: var(--ann-ink); font: 700 11.5px/1 system-ui, -apple-system, "Segoe UI", sans-serif; font-style: normal; letter-spacing: 0; z-index: 4; pointer-events: none; }
+  #mk1:checked ~ .layout .sec.ee > .tag, #mk1:checked ~ .layout .foot.ee > .tag, #mk1:checked ~ .layout .rev.ee > .tag { top: 8px; right: 10px; }
+  #mk1:checked ~ .layout details.hhrs.ee > summary > .tag { right: 34px; top: 12px; }
+  #mk1:checked ~ .layout .tag.in { position: static; display: inline-grid; vertical-align: 1px; margin-left: 6px; transform: none; }
+  #mk1:checked ~ .layout details.ad.ee > summary > .tag.in { margin-left: auto; flex: none; }
+  #mk1:checked ~ .layout details.ad.ee > summary::after { margin-left: 10px; }
+  #mk1:checked ~ .segwrap label[for="mk1"], #mk0:checked ~ .segwrap label[for="mk0"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #mk1:focus-visible ~ .segwrap label[for="mk1"], #mk0:focus-visible ~ .segwrap label[for="mk0"] { outline: 3px solid var(--cta); outline-offset: 2px; }
+
+  /* view toggle */
+  #vm:checked ~ .segwrap label[for="vm"], #vd:checked ~ .segwrap label[for="vd"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #vm:focus-visible ~ .segwrap label[for="vm"], #vd:focus-visible ~ .segwrap label[for="vd"] { outline: 3px solid var(--cta); outline-offset: 2px; }
+  .screen { container-type: inline-size; }
+  .dnav, .dsearch, .dtel { display: none; }
+  .bbar { display: none; align-items: center; gap: 12px; padding: 4px 6px 10px; }
+  .bbar .dots3 { display: flex; gap: 6px; }
+  .bbar .dots3 i { width: 10px; height: 10px; border-radius: 50%; background: #5d6a78; }
+  .bbar .urlpill { flex: 1; background: rgba(255,255,255,.12); color: #cfd8e3; font-size: 12.5px; padding: 3px 12px; border-radius: 999px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #vd:checked ~ .layout { grid-template-columns: 1fr; }
+  #vd:checked ~ .layout .phonecol { justify-self: stretch; }
+  #vd:checked ~ .layout .phone { width: 100%; max-width: 1000px; margin: 0 auto; border-radius: 16px; padding: 10px; }
+  #vd:checked ~ .layout .screen { border-radius: 8px; }
+  #vd:checked ~ .layout .bbar { display: flex; }
+  @media (min-width: 700px) { #vd:checked ~ .layout .notes ol { grid-template-columns: 1fr 1fr; } }
+  @container (min-width: 760px) {
+    .fold, .sticky { display: none !important; }
+    .mh { padding: 10px 28px; gap: 18px; }
+    .mh .ico { display: none; }
+    .mh .logo { margin-right: 0; }
+    .dnav { display: flex; gap: 20px; font-size: 14.5px; color: var(--muted); margin: 0 auto 0 12px; }
+    .dsearch { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; font-size: 13.5px; color: var(--muted); }
+    .dtel { display: inline-flex; align-items: center; color: var(--brand); font-weight: 600; font-size: 15px; text-decoration: none; }
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; column-gap: 40px; padding: 22px 28px 28px; align-items: start; }
+    .hero > * { grid-column: 1; }
+    .hero h1 { font-size: 32px; }
+    .hero .acts { grid-column: 2; grid-row: 2 / span 3; grid-template-columns: 1fr; align-self: center; max-width: 320px; margin: 0; }
+    .hero > .lnk { grid-column: 2; grid-row: 5; }
+    .sec { padding: 26px 28px; }
+    .sec h2 { font-size: 22px; }
+    .svcs { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }
+    #sched { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 36px; align-items: start; }
+    #sched > h2 { grid-column: 1 / -1; }
+    #sched > .fld { grid-column: 1; }
+    #sched > .next { grid-column: 2; grid-row: 2 / span 3; margin-top: 0; }
+    #sched > .btn { grid-column: 1; }
+    #loc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; align-items: stretch; }
+    #loc > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+    #loc .slide { height: 260px; }
+    #loc .slider { margin-bottom: 0; }
+    #loc .slider .arr { top: 108px; }
+    #loc .mapc { height: auto; min-height: 260px; margin-bottom: 0; }
+    #here, #visit, #care { display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }
+    #here > h2, #visit > h2, #care > h2, #visit > .revline { grid-column: 1 / -1; }
+    .rev { flex-basis: 31%; }
+    .near { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 26px 28px; }
+    .near > h2 { grid-column: 1 / -1; margin: 0; }
+    .near .nc { margin-bottom: 0; }
+    .foot { padding: 22px 28px; display: grid; grid-template-columns: 1.15fr 1fr .9fr; column-gap: 28px; align-items: start; }
+    .foot > .n { grid-column: 1 / -1; }
+    .foot .fcol + .fcol { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3a2.5 2.5 0 0 1-3.5 0l-.5-.5a2.5 2.5 0 0 1 0-3.5L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 19-2 3"/><path d="m18 22-2-3"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+    <symbol id="i-park" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"/><path d="M2 21h20"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 21v-4h6v4"/><path d="M8 7h2"/><path d="M14 7h2"/><path d="M8 11h2"/><path d="M14 11h2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20z"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <h1 class="title">EEAT mockup: Cambridge Travel Clinic page (v1.13)</h1>
+  <p class="sub">The v2.7 Cambridge page with additions that carry experience, expertise, authority, and trust signals. Each addition has a lettered tag that matches the notes; use the marker toggle to hide them. Everything else is unchanged from v2.7. Text written as !*like this*! is a placeholder for data Passport Health must supply, and every placeholder here is a fact to verify, not copy to fill in.</p>
+  <input type="radio" name="view" id="vm" checked><input type="radio" name="view" id="vd">
+  <div class="segwrap"><span>View:</span><label class="sg" for="vm">Mobile</label><label class="sg" for="vd">Desktop</label></div>
+
+  <input type="radio" name="n" id="s4" checked><input type="radio" name="n" id="s6"><input type="radio" name="n" id="s8">
+  <div class="segwrap"><span>Services returned by the EMR:</span><label class="sg" for="s4">4</label><label class="sg" for="s6">6</label><label class="sg" for="s8">8</label></div>
+  <input type="radio" name="ph" id="ph1" value="1"><input type="radio" name="ph" id="ph3" value="3" checked><input type="radio" name="ph" id="ph5" value="5">
+  <div class="segwrap"><span>Photos available:</span><label class="sg" for="ph1">1</label><label class="sg" for="ph3">3</label><label class="sg" for="ph5">5</label></div>
+  <input type="radio" name="mk" id="mk1" checked><input type="radio" name="mk" id="mk0">
+  <div class="segwrap"><span>E-E-A-T markers:</span><label class="sg" for="mk1">Show</label><label class="sg" for="mk0">Hide</label></div>
+  <div class="layout">
+    <div class="phonecol">
+      <div class="phone">
+        <div class="bbar" aria-hidden="true"><span class="dots3"><i></i><i></i><i></i></span><span class="urlpill">passporthealthusa.com/locations/ma/cambridge/411/</span></div>
+        <div class="screen" id="screen">
+          <div class="content">
+            <div class="fold"><span>Approx. end of first screen</span></div>
+
+            <div class="mh"><span class="logo">Passport Health</span>
+              <nav class="dnav" aria-label="Main"><span>Destination Advice</span><span>Travel Medicine</span><span>Vaccines</span><span>Other Services</span><span>For Employers</span><span>Locations</span></nav>
+              <span class="dsearch">Find a clinic</span>
+              <a class="dtel" href="tel:+16175000306">617-500-0306</a>
+              <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-label="Call"><use href="#i-phone"/></svg></span>
+              <span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-label="Menu"><use href="#i-menu"/></svg></span>
+            </div>
+
+            <div class="hero">
+              <nav class="crumbnav" aria-label="Breadcrumb">
+                <details class="crumb">
+                  <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>Locations<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+                  <ol>
+                    <li style="--lvl:0"><a href="#" onclick="return false">Massachusetts Locations</a></li>
+                    <li style="--lvl:1"><a href="#" onclick="return false">Boston Area Travel Clinics</a></li>
+                    <li style="--lvl:2"><span aria-current="page">Passport Health Cambridge Travel Clinic</span></li>
+                    <li style="--lvl:3"><a href="#" onclick="return false">Immigration Medical Exams</a></li>
+                  </ol>
+                </details>
+              </nav>
+              <h1><span class="n" style="background:#fff;color:var(--hero)">1</span>Passport Health Cambridge Travel Clinic</h1>
+              <details class="hhrs ee">
+                <summary><span class="dot"></span><b>Open now, closes at !*time*!</b><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg><i class="tag">A</i></summary>
+                <div class="hrs">
+                  <span>Mon to Fri</span><span>!*hours*!</span>
+                  <span>Sat and Sun</span><span>!*hours or closed*!</span>
+                  <span>Holidays</span><span>!*holiday hours*!</span>
+                  <span class="wide chk">Updated !*Date*!</span>
+                </div>
+              </details>
+              <div class="fact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span>705 Cambridge Street, 2nd Floor, Cambridge, MA 02141</span></div>
+              <div class="fact tel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+16175000306">617-500-0306</a></div>
+              <div class="fact rl"><a class="ratelink" href="#reviews"><span class="rs" role="img" aria-label="4.6 out of 5 stars"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc">4.6 (2,676 reviews)</span></a></div>
+              <div class="fact tl ee"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><a href="#care" data-jump="care">State-authorized yellow fever center</a><i class="tag">B</i></div>
+              <div class="acts" id="heroActions"><span class="btn">Schedule now</span><span class="btn out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</span></div>
+              <span class="lnk">Get directions</span>
+            </div>
+
+            <div class="sec">
+              <h2><span class="n">2</span>Services at this clinic</h2>
+              <div class="svcs">
+                <details class="sv"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div class="st"><b>Travel vaccines</b><span>Cholera, typhoid, rabies, hepatitis A, and more.</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about travel vaccines</a></div></details>
+                <details class="sv"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="st"><b>Yellow fever vaccination</b><span class="ee">Vaccine plus the yellow card (ICVP) some countries require for entry.<i class="tag in">C</i></span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about yellow fever vaccination</a><a class="lnk" href="#care" data-jump="care">How this clinic is authorized</a></div></details>
+                <details class="sv"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg></div><div class="st"><b>Immigration exams</b><span>I-693 medical exams and testing.</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about immigration exams</a></div></details>
+                <details class="sv"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg></div><div class="st"><b>Boosters and follow-up</b><span>Follow-up doses and booster shots.</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about boosters and follow-up</a></div></details>
+                <details class="sv x x1"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div class="st"><b>Cholera vaccine</b><span>!*One-line description from the EMR*!</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about the cholera vaccine</a></div></details>
+                <details class="sv x x2"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div class="st"><b>Typhoid vaccine</b><span>!*One-line description from the EMR*!</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about the typhoid vaccine</a></div></details>
+                <details class="sv x x3"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div class="st"><b>Rabies vaccine</b><span>!*One-line description from the EMR*!</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about the rabies vaccine</a></div></details>
+                <details class="sv x x4"><summary><div class="circ"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div class="st"><b>Hepatitis A vaccine</b><span>!*One-line description from the EMR*!</span></div><span class="go"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></span></summary><div class="sb"><span class="ph">!*Fuller description from the EMR*!</span><a class="lnk" href="#" onclick="return false">Learn more about the hepatitis A vaccine</a></div></details>
+              </div>
+              <h3 class="vh">Vaccines available here</h3>
+              <div class="chips" aria-label="Vaccines available here"><a class="chip p p1" href="#" onclick="return false">Cholera</a><a class="chip p p2" href="#" onclick="return false">Typhoid</a><a class="chip p p3" href="#" onclick="return false">Rabies</a><a class="chip p p4" href="#" onclick="return false">Hepatitis A</a><a class="chip" href="#" onclick="return false">Japanese encephalitis</a><a class="chip" href="#" onclick="return false"><span class="ph">!*More from the EMR*!</span></a></div>
+            </div>
+
+            <div class="sec sched" id="sched">
+              <h2><span class="n">3</span>Schedule your appointment</h2>
+              <div class="fld"><label for="reason">Reason for appointment</label><div class="sel selw"><select id="reason"><option value="travel" selected>Travel consultation or vaccines</option><option value="booster">Booster appointment</option></select><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+              <div class="fld"><label for="people">Number of people</label><div class="sel selw"><select id="people"><option value="1" selected>1</option><option value="2">2</option></select><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+              <div class="next" role="group" aria-label="Next available times"><div class="nhead"><span class="lbl">Next available</span><button type="button" class="pickd" id="pickBtn" aria-expanded="false" aria-controls="cal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>Pick your date</button></div><div id="dateview"><div class="dt" id="dt">Tuesday, November 24th</div><div class="per">Afternoon</div><div class="slots"><input type="radio" name="slot" id="slot1" checked><label for="slot1">02:15 PM</label><input type="radio" name="slot" id="slot2"><label for="slot2">02:30 PM</label><input type="radio" name="slot" id="slot3"><label for="slot3">02:45 PM</label><input type="radio" name="slot" id="slot4"><label for="slot4">03:00 PM</label><input type="radio" name="slot" id="slot5"><label for="slot5">03:15 PM</label><input type="radio" name="slot" id="slot6"><label for="slot6">03:30 PM</label></div></div><div id="cal" class="cal" hidden role="group" aria-label="Pick your date, November 2026"><div class="cmh"><button type="button" class="nv prev" disabled aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button><span class="mt">November 2026</span><button type="button" class="nv next2" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button></div><div class="cgrid"><span class="wd" aria-hidden="true">S</span><span class="wd" aria-hidden="true">M</span><span class="wd" aria-hidden="true">T</span><span class="wd" aria-hidden="true">W</span><span class="wd" aria-hidden="true">T</span><span class="wd" aria-hidden="true">F</span><span class="wd" aria-hidden="true">S</span><button type="button" class="day" data-d="1" disabled>1</button><button type="button" class="day" data-d="2" disabled>2</button><button type="button" class="day" data-d="3" disabled>3</button><button type="button" class="day" data-d="4" disabled>4</button><button type="button" class="day" data-d="5" disabled>5</button><button type="button" class="day" data-d="6" disabled>6</button><button type="button" class="day" data-d="7" disabled>7</button><button type="button" class="day" data-d="8" disabled>8</button><button type="button" class="day" data-d="9" disabled>9</button><button type="button" class="day" data-d="10" disabled>10</button><button type="button" class="day" data-d="11" disabled>11</button><button type="button" class="day" data-d="12" disabled>12</button><button type="button" class="day" data-d="13" disabled>13</button><button type="button" class="day" data-d="14" disabled>14</button><button type="button" class="day" data-d="15" disabled>15</button><button type="button" class="day" data-d="16" disabled>16</button><button type="button" class="day" data-d="17" disabled>17</button><button type="button" class="day" data-d="18" disabled>18</button><button type="button" class="day" data-d="19" disabled>19</button><button type="button" class="day" data-d="20" disabled>20</button><button type="button" class="day" data-d="21" disabled>21</button><button type="button" class="day" data-d="22" disabled>22</button><button type="button" class="day" data-d="23" disabled>23</button><button type="button" class="day sel" data-d="24" aria-pressed="true">24</button><button type="button" class="day" data-d="25">25</button><button type="button" class="day" data-d="26">26</button><button type="button" class="day" data-d="27">27</button><button type="button" class="day" data-d="28">28</button><button type="button" class="day" data-d="29">29</button><button type="button" class="day" data-d="30">30</button></div><button type="button" class="ccancel" id="calCancel">Cancel</button></div></div>
+              <span class="btn">Schedule now</span>
+            </div>
+
+            <div class="sec" id="loc">
+              <h2><span class="n">4</span>Location</h2>
+              <div class="slider" id="slider" role="group" aria-roledescription="carousel" aria-label="Clinic photos">
+                <div class="track" id="track" tabindex="0"><div class="slide" role="group" aria-roledescription="slide" aria-label="Photo 1">Building exterior<span class="alt">Alt text: !*describe the photo*!</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="Photo 2">Entrance<span class="alt">Alt text: !*describe the photo*!</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="Photo 3">Reception area<span class="alt">Alt text: !*describe the photo*!</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="Photo 4">!*Photo 4*!<span class="alt">Alt text: !*describe the photo*!</span></div><div class="slide" role="group" aria-roledescription="slide" aria-label="Photo 5">!*Photo 5*!<span class="alt">Alt text: !*describe the photo*!</span></div></div>
+                <button type="button" class="arr l" id="prevBtn" aria-label="Previous photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <button type="button" class="arr r" id="nextBtn" aria-label="Next photo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev"/></svg></button>
+                <span class="cnt" id="cnt">1 / 3</span>
+                <div class="dots" id="dots"></div>
+                <p class="cap ee">Photo uploaded <span class="ph">!*Date*!</span><i class="tag">D</i></p>
+              </div>
+              <div class="mapc">Map preview<span class="tap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-nav"/></svg>Open in Maps</span></div>
+            </div>
+
+            <div class="sec" id="here">
+              <h2><span class="n">5</span>Getting here</h2>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></div><div><b>Nearby landmarks</b><span>Next to Portugalia Restaurant, near the corner of Cambridge Street and Cardinal Medeiros Avenue. The train crossing is one block before the office, and Giro Photographic Studio is on the ground floor below it.</span></div></div>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-train"/></svg></div><div><b>Public transit</b><span>Take the T to Lechmere and exit toward Cambridge Street, then turn right. The office is eight blocks up, at Warren Street. The 69 bus runs along Cambridge Street from Harvard Square to Lechmere.</span></div></div>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-park"/></svg></div><div><b>Parking</b><span>A car park is behind the building, on Warren Street off Cambridge Street.</span></div></div>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-door"/></svg></div><div><b>Entrance and floor</b><span class="ph">!*Entrance, 2nd floor access, accessibility notes if known*!</span></div></div>
+            </div>
+
+
+            <div class="sec" id="visit">
+              <h2><span class="n">6</span>Your visit and common questions</h2>
+              <p class="revline ee"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg><span>Health answers medically reviewed !*Month D, YYYY*! by <a href="#" onclick="return false"><span class="ph">!*Name, credential*!</span></a>. <a href="#" onclick="return false">How we review health content</a></span><i class="tag">E</i></p>
+              <details class="ad" open><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg>What to expect</summary><div class="ab ph">!*Visit length and what happens*!</div></details>
+              <details class="ad" open><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-card"/></svg>Cost and payment</summary><div class="ab"><span class="ph">!*Insurance policy for travel vaccines, payment methods, price list link*!</span><p class="src ee"><b>Cancellation policy.</b> <span class="ph">!*Exact wording from operations, after the card decision*!</span><br><b>Questions about a booking or a charge.</b> Use the contact details in your confirmation email, or call <a href="tel:+16175000306">617-500-0306</a>.<i class="tag in">G</i></p></div></details>
+              <details class="ad"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clip"/></svg>What to bring</summary><div class="ab ph">!*Records, itinerary, ID*!</div></details>
+              <details class="ad ee"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>What is the yellow fever vaccine?<i class="tag in">F</i></summary><div class="ab"><span>According to the <a href="#" onclick="return false">CDC</a>, </span><span class="ph">!*short answer, with a link to the yellow fever vaccine page*!</span></div></details>
+              <details class="ad ee"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg>How long before my trip should I come?<i class="tag in">F</i></summary><div class="ab"><span>The <a href="#" onclick="return false">CDC's destination pages</a> list requirements by country. </span><span class="ph">!*Existing answer, kept*!</span></div></details>
+              <details class="ad ee"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-file"/></svg>Do I need a prescription for travel vaccines?<i class="tag in">F</i></summary><div class="ab"><span class="ph">!*Standardized answer, with the state rule or clinical policy linked in the text*!</span></div></details>
+            </div>
+
+            <div class="sec ee" id="care"><i class="tag">H</i>
+              <h2 tabindex="-1"><span class="n">7</span>Who provides your care</h2>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></div><div><b>Clinical oversight</b><span><span class="ph">!*Name, credential*!</span>, <span class="ph">!*role, e.g. supervising physician for Passport Health's Massachusetts clinics*!</span>.</span><div><a class="lnk" href="#" onclick="return false">View credentials</a></div></div></div>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-syringe"/></svg></div><div><b>Who gives your vaccines</b><span><span class="ph">!*Clinician type, e.g. registered nurses*!</span> trained in travel medicine. <span class="ph">!*Per-person credential, shown only if held, e.g. ISTM Certificate in Travel Health*!</span></span></div></div>
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>Yellow fever authorization</b><span>Authorized by the Massachusetts state health department to give yellow fever vaccine, and listed in CDC's directory of yellow fever vaccination clinics. The state also issues the stamp used on your yellow card.</span><div><a class="lnk" href="#" onclick="return false">See this clinic in CDC's directory</a></div></div></div>
+              
+              <div class="irow"><div class="badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg></div><div><b>Passport Health</b><span>Travel clinics since 1994. The founder, a registered nurse, opened the first one in Baltimore.</span><div><a class="lnk" href="#" onclick="return false">About Passport Health</a></div></div></div>
+            </div>
+
+            <div class="sec" id="reviews">
+              <h2 tabindex="-1"><span class="n">8</span>Newest reviews</h2>
+              <div class="rate"><span class="rs" role="img" aria-label="4.6 out of 5 stars"><i>&#9733;&#9733;&#9733;&#9733;&#9733;</i>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span><b>4.6</b> from 2,676 reviews</span></div>
+              <div class="swipe">
+                <div class="rev"><span class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="ph">!*Review text*!</div><div class="meta ph">!*Date*! via !*source*!</div></div>
+                <div class="rev"><span class="stars" role="img" aria-label="2 out of 5 stars">&#9733;&#9733;<span class="off">&#9733;&#9733;&#9733;</span></span><div class="ph">!*Review text*!</div><div class="meta ph">!*Date*! via !*source*!</div></div>
+                <div class="rev"><span class="stars" role="img" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;<span class="off">&#9733;</span></span><div class="ph">!*Review text*!</div><div class="meta ph">!*Date*! via !*source*!</div></div>
+              </div>
+              <p class="rnote ee">Newest first. Every rating is included. <span class="ph">!*Source attribution, from the EMR*!</span><i class="tag">I</i></p>
+            </div>
+
+            <div class="sec near" style="border-bottom:0">
+              <h2><span class="n" style="background:#fff;color:var(--hero)">9</span>Nearby locations</h2>
+              <div class="nc"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Passport Health Boston - Back Bay Travel Clinic</b><div class="row2"><span class="btn out sm">View Clinic</span><span class="btn sm">Schedule</span></div></div>
+              <div class="nc"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Passport Health Medford Travel Clinic</b><div class="row2"><span class="btn out sm">View Clinic</span><span class="btn sm">Schedule</span></div></div>
+              <div class="nc"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Passport Health Newton Travel Clinic</b><div class="row2"><span class="btn out sm">View Clinic</span><span class="btn sm">Schedule</span></div></div>
+            </div>
+
+            <div class="foot"><span class="n" style="margin-bottom:8px;background:#fff;color:var(--hero)">10</span><nav class="fcol flinks" aria-label="Footer"><a href="#" onclick="return false">About Us</a><a href="#" onclick="return false">Careers</a><a href="#" onclick="return false">Contact Us</a><a href="#" onclick="return false">Records Requests</a><a href="#" onclick="return false">Passport Health App</a><a href="#" onclick="return false">Privacy Center</a><a href="#" onclick="return false">Online Store</a><a href="#" onclick="return false">Sitemap</a></nav><div class="fcol fsched"><b>Schedule Your Appointment</b><p><a href="tel:+16175000306">617-500-0306</a></p><p>Questions? Please call or <a href="#" onclick="return false">E-mail Us</a></p><p class="tagline">FIRST CLASS MEDICAL CARE<br>FOR TRAVEL ANYWHERE&reg;</p></div><div class="fcol social"><b>Connect With Us</b><div><a href="#" onclick="return false">Facebook</a><a href="#" onclick="return false">X</a><a href="#" onclick="return false">YouTube</a><a href="#" onclick="return false">Instagram</a><a href="#" onclick="return false">LinkedIn</a><a href="#" onclick="return false">RSS feed</a></div></div></div>
+          </div>
+
+          <div class="sticky" id="bar">
+            <span class="btn line sm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call</span>
+            <span class="btn sm">Schedule</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="notes">
+      <h2>E-E-A-T additions, in page order</h2>
+      <p class="lead">Letters match the tags on the page. The v2.7 section notes still apply and are not repeated. Section 7 is new, so reviews, nearby locations, and the footer each move down one number. Section numbers in the basis lines refer to Google's General Guidelines for raters, December 10, 2026 edition.</p>
+      <ol>
+        <li class="l" data-l="A"><b>Hours update date</b>Open the hours dropdown: the last line reads "Updated" with a date, written by the EMR feed with no manual step.
+          <div class="basis">Basis: section 9.4; EMR sync from you.</div></li>
+        <li class="l" data-l="B"><b>Hero trust line</b>One line under the rating, "State-authorized yellow fever center," linking to section 7, where the proof is. Section 5.6 says E-E-A-T should rest on verifiable credentials, not on what a site says about itself, so the line points to the CDC listing instead of standing alone.
+          <div class="basis">Basis: section 5.6; CDC directory checked live; CDC registry FAQ; 42 CFR 71.3. Putting it in the hero is my inference.</div></li>
+        <li class="l" data-l="C"><b>Yellow fever service row</b>The one-line description now says what the traveler gets, the vaccine and the yellow card some countries require, instead of "Registered yellow fever center." The live pages say the CDC designated every location, but state health departments designate yellow fever centers and CDC only lists them. The authority claim moves to section 7, worded to match CDC's listing (sections 2.5, 5.6, 14.0).
+          <div class="basis">Basis: live pages checked December 14, 2026; 42 CFR 71.3; CDC Yellow Book; sections 2.5, 5.6, 14.0.</div></li>
+        <li class="l" data-l="D"><b>Photo caption</b>"Photo uploaded" with the date, under the slider. The upload date is already in the EMR, so it needs no extra data entry. A dated caption shows the photos are current. Section 7.1 counts original photos from the website as high originality, and section 4.5.3 treats a fake photo of a physical location as deceptive.
+          <div class="basis">Basis: sections 7.1 and 4.5.3.</div></li>
+        <li class="l" data-l="E"><b>Medical review line</b>Under the section 6 heading: who reviewed the health answers, their credential, a date, and a link to a "How we review health content" page.
+          <div class="basis">Basis: sections 3.4.1, 4.5.3, and 9.4.</div></li>
+        <li class="l" data-l="F"><b>Sources on health answers</b>Cite sources as links inside the answer, for example "According to the CDC" with CDC linked, rather than a separate Source line. The guidelines don't ask for a labeled source line. They ask whether a reader can check the claim: section 3.2 calls consistency with expert consensus important for medical advice, the Low ginger example in section 5.7 faults a health page for having no links to support its claims, and the encyclopedia example in section 7.4 credits citations. The link text should name the source. Link out rather than restating CDC at length (sections 4.6.6 and 5.2.1 rate mostly paraphrased pages Lowest or Low). The prescription answer links the state rule or clinical policy it rests on. Open the three health questions to see the pattern.
+          <div class="basis">Basis: sections 3.2, 4.6.6, 5.2.1, 5.7, and 7.4.</div></li>
+        <li class="l" data-l="G"><b>Cancellation policy and booking help</b>Cost and payment gains a cancellation policy line, and a pointer to the confirmation email or the phone for booking or charge questions. The booking flow collects personal details and a card, and section 2.5.3 calls payment policies and contact information extremely important for sites that handle money (sections 4.5.1 and 5.5 say the same). The policy wording waits on the card-versus-intake decision. If the fee is often waived, say it can be charged, not that it will be. The scheduler is unchanged, so funnel tests stay clean.
+          <div class="basis">Basis: sections 2.5.3, 4.5.1, and 5.5.</div></li>
+        <li class="l" data-l="H"><b>Who provides your care (new section 7)</b>Four rows, ordered by how directly they answer "who is responsible": clinical oversight, who gives vaccines, yellow fever authorization, and Passport Health's history. Section 5.5 rates YMYL pages Low when information about who is responsible is unsatisfying, and section 4.5 expects comprehensive information about who is responsible wherever money changes hands.
+          <div class="basis">Basis: sections 4.5 and 5.5; CDC directory checked live. Row order and wording are mine.</div></li>
+        <li class="l" data-l="I"><b>Reviews shown as a raw feed</b>"Newest first. Every rating is included," with the source attribution from the EMR. The sample cards show 5, 2, and 4 stars. Sections 3.3.2 and 5.4 tell raters to expect some negative reviews for any business and to be skeptical of positive and negative reviews alike, so a feed that shows the full range reads as more credible.
+          <div class="basis">Basis: sections 3.3.2 and 5.4.</div></li>
+
+      </ol>
+      <p class="left"><b>Left out on purpose.</b> Superlatives such as "the leading provider" (sections 5.2.3 and 5.6 rate exaggerated claims Low). A clinic count (listings say "nearly 300" and older sources differ; put an operations figure on the About page if anywhere). A per-clinic staff roster or photos (your v2.7 decision). Badge or seal graphics that do not link to a checkable listing (the section 11 FAQ says High ratings are not for pages that merely look good, and section 5.6 asks for verifiable credentials). FAQ markup (Google stopped showing FAQ rich results in May 2026).</p>
+    </aside>
+  </div>
+
+  <div class="box">
+    <h2>What E-E-A-T is, and what a location page can carry</h2>
+    <ul>
+      <li><b>Not a ranking factor.</b> Google's December 2026 overview says no single rating or rater directly changes how a page ranks; ratings are used in aggregate to measure and improve ranking systems. Google's helpful content guidance adds that E-E-A-T itself is not a ranking factor, though its systems weigh signals that line up with it more heavily on health topics. Treat this work as making the page trustworthy to a careful reader, not as a ranking lever.</li>
+      <li><b>Trust is the center.</b> Section 3.4 calls trust the most important part. Experience, expertise, and authority support it, and a page does not need to show all three.</li>
+      <li><b>The whole page is YMYL, not just the health answers.</b> Section 8.4's hospital example treats information about a provider's services as YMYL because it affects people's ability to seek care. So the standards apply to the hours, the services list, and the booking terms, not only the vaccine questions.</li>
+      <li><b>Much of it lives off this page.</b> Section 3.3 has raters research a business elsewhere, and for YMYL topics, judge it by what experts and professional societies say. Section 2.5 says independent sources win when they conflict with the site's own claims. This page's job is to make accurate, specific claims and link to the proof.</li>
+      <li><b>New in the December 10, 2026 edition.</b> Section 9.4 on outdated content (fake freshness dates fall under Low or Lowest) and section 5.2.3 on mildly misleading main content (Low). Every date on this page moves only when something is checked, and superlatives are left out.</li>
+      <li><b>Templates at scale.</b> Section 4.6.5 targets large numbers of low-value pages. Pages for real clinics with real local details are not that. But the clinic-specific parts (services from the EMR, getting here, photos, who runs the clinic) are what make each of the roughly 300 pages worth having. Keep the shared health answers short and linked to one canonical page each.</li>
+    </ul>
+    <p class="fine">Sources: Google's General Guidelines for search quality raters (December 10, 2026 edition, read directly) and its December 2026 overview; Google Search Central (people-first content, byline dates, review snippets, local business); 42 CFR 71.3; the CDC Yellow Book, ICVP page, and yellow fever clinic directory; 16 CFR 465 and the FTC's questions and answers; HHS Office for Civil Rights resolution agreements; and ISTM's certificate program pages. Vendor blogs were used only for practice patterns, such as medical review lines.</p>
+  </div>
+
+  <div class="box">
+    <h2>Limits</h2>
+    <ul>
+      <li>From the full guidelines I read sections 2 through 5, 7 through 9, 11, 12.7, 14, 18, and 22, and the change log. I did not read the Lowest examples in section 4.7, the Medium section, or most of the Needs Met examples, which are less relevant to a location page.</li>
+      <li>Live checks on December 14, 2026 covered only specific claims: the yellow fever and yellow card sentences on the Cambridge and Boston area pages, the Boston practicing provider line, and the CDC directory listing. They were not a full re-audit of either page.</li>
+      <li>I did not check Passport Health's HIPAA status. The privacy-notice point assumes HIPAA applies, which is the safe default.</li>
+      <li>E-E-A-T changes have no direct metric. For evidence, compare Search Console clicks and impressions for this URL against a matched set of unchanged clinic pages, before and after.</li>
+      <li>This mockup was generated by an LLM and is not a design comp. It was rendered in a headless browser at both widths, not on real devices.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var screen = document.getElementById('screen');
+    var bar = document.getElementById('bar');
+    var sched = document.getElementById('sched');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      var top = e.rootBounds ? e.rootBounds.top : 0;
+      var past = !e.isIntersecting && e.boundingClientRect.top < top;
+      bar.classList.toggle('on', past);
+    }, { root: screen, threshold: 0 }).observe(sched);
+  })();
+</script>
+<script>
+  (function () {
+    var people = document.getElementById('people');
+    var reason = document.getElementById('reason');
+    if (!people || !reason) return;
+    function fmt(total) {
+      var h24 = Math.floor(total / 60), m = total % 60;
+      var suffix = h24 >= 12 ? 'PM' : 'AM';
+      var h = h24 % 12; if (h === 0) h = 12;
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ' ' + suffix;
+    }
+    function update() {
+      var offset = 0;
+      if (people.value === '2') offset += 120;
+      if (reason.value === 'booster') offset -= 120;
+      var base = 14 * 60 + 15;
+      var labels = document.querySelectorAll('.slots label');
+      for (var i = 0; i < labels.length; i++) { labels[i].textContent = fmt(base + offset + i * 15); }
+      document.getElementById('slot1').checked = true;
+    }
+    people.addEventListener('change', update);
+    reason.addEventListener('change', update);
+  })();
+</script>
+<script>
+  (function () {
+    var pick = document.getElementById('pickBtn');
+    var cal = document.getElementById('cal');
+    var view = document.getElementById('dateview');
+    var dt = document.getElementById('dt');
+    if (!pick || !cal) return;
+    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    function ordinal(n) {
+      var r = n % 100;
+      if (r >= 11 && r <= 13) return n + 'th';
+      return n + (['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+    }
+    function setOpen(open) {
+      cal.hidden = !open;
+      view.hidden = open;
+      pick.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    pick.addEventListener('click', function () { setOpen(cal.hidden); });
+    document.getElementById('calCancel').addEventListener('click', function () { setOpen(false); pick.focus(); });
+    var days = cal.querySelectorAll('.day:not([disabled])');
+    for (var i = 0; i < days.length; i++) {
+      days[i].addEventListener('click', function () {
+        var d = parseInt(this.getAttribute('data-d'), 10);
+        var all = cal.querySelectorAll('.day');
+        for (var j = 0; j < all.length; j++) { all[j].classList.remove('sel'); all[j].setAttribute('aria-pressed', 'false'); }
+        this.classList.add('sel');
+        this.setAttribute('aria-pressed', 'true');
+        dt.textContent = names[(d - 1) % 7] + ', November ' + ordinal(d);
+        setOpen(false);
+        pick.focus();
+      });
+    }
+  })();
+</script>
+<script>
+  (function () {
+    var slider = document.getElementById('slider');
+    var track = document.getElementById('track');
+    var dots = document.getElementById('dots');
+    var cnt = document.getElementById('cnt');
+    if (!slider || !track) return;
+    var slides = track.querySelectorAll('.slide');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var n = 3, raf = 0;
+    function idx() { return Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)); }
+    function sync() {
+      var i = Math.min(idx(), n - 1);
+      cnt.textContent = (i + 1) + ' / ' + n;
+      var d = dots.children;
+      for (var k = 0; k < d.length; k++) { d[k].classList.toggle('on', k === i); }
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function render(count) {
+      n = count;
+      for (var i = 0; i < slides.length; i++) { slides[i].hidden = i >= n; }
+      slider.classList.toggle('single', n <= 1);
+      dots.innerHTML = '';
+      for (var j = 0; j < n; j++) {
+        (function (j) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'dotb'; b.setAttribute('aria-label', 'Photo ' + (j + 1));
+          b.addEventListener('click', function () { go(j); });
+          dots.appendChild(b);
+        })(j);
+      }
+      track.scrollLeft = 0;
+      sync();
+    }
+    track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); });
+    document.getElementById('prevBtn').addEventListener('click', function () { go(idx() - 1); });
+    document.getElementById('nextBtn').addEventListener('click', function () { go(idx() + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(idx() - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(idx() + 1); e.preventDefault(); }
+    });
+    var radios = document.querySelectorAll('input[name="ph"]');
+    for (var r = 0; r < radios.length; r++) {
+      radios[r].addEventListener('change', function () { render(parseInt(this.value, 10)); });
+    }
+    render(3);
+  })();
+</script>
+<script>
+  (function () {
+    var screen = document.getElementById('screen');
+    if (!screen) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var links = document.querySelectorAll('.ratelink, [data-jump]');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function (e) {
+        var id = this.getAttribute('data-jump') || 'reviews';
+        var target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        screen.scrollTo({ top: target.offsetTop - 8, behavior: reduce ? 'auto' : 'smooth' });
+        var h = target.querySelector('h2');
+        if (h) h.focus({ preventScroll: true });
+      });
+    }
+  })();
+</script>
+</body>
+</html>
